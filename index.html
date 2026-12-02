@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gianglee-cvp · Games</title>
+  <meta name="description" content="Games made by gianglee-cvp — play them in your browser.">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/140959788?v=4&s=64">
+  <style>
+    :root {
+      --bg: #0b2233;
+      --bg-2: #0f2f45;
+      --card: #12384f;
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #eaf4f8;
+      --muted: #9bb8c7;
+      --accent: #ffc928;
+      --accent-ink: #1b1400;
+      --sky: #62cfe2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, #164a66 0%, transparent 60%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header { padding: 56px 0 32px; }
+    .who { display: flex; align-items: center; gap: 16px; }
+    .who img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--line); }
+    .who h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.02em; }
+    .who p { margin: 2px 0 0; color: var(--muted); }
+    .links { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg-2);
+      text-decoration: none; font-size: 14px; color: var(--muted);
+    }
+    .chip-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 8px 0 18px; font-weight: 600; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+      padding-bottom: 64px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+    .thumb { display: block; position: relative; background: var(--sky); aspect-ratio: 4 / 5; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .thumb.landscape { aspect-ratio: 16 / 9; }
+    .thumb .play-badge {
+      position: absolute; right: 12px; bottom: 12px;
+      background: var(--accent); color: var(--accent-ink);
+      font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px;
+      opacity: 0; transform: translateY(6px); transition: all 0.18s ease;
+    }
+    .card:hover .play-badge { opacity: 1; transform: none; }
+    .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .body h3 { margin: 0; font-size: 20px; }
+    .body p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(98,207,226,0.12); color: var(--sky); }
+    .actions { display: flex; gap: 10px; margin-top: auto; padding-top: 6px; }
+    .btn {
+      flex: 1; text-align: center; text-decoration: none; font-weight: 700; font-size: 15px;
+      padding: 11px 14px; border-radius: 12px;
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .btn.ghost { border: 1px solid var(--line); color: var(--muted); flex: 0 0 auto; }
+    .btn.ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+    footer { border-top: 1px solid var(--line); padding: 22px 0 32px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="who">
+      <img src="https://avatars.githubusercontent.com/u/140959788?v=4&s=128" alt="">
+      <div>
+        <h1>gianglee-cvp</h1>
+        <p>Game developer · Unity · Playable in your browser</p>
+      </div>
+    </div>
+    <div class="links">
+      <a class="chip-link" href="https://github.com/gianglee-cvp" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2>Games</h2>
+    <div class="grid" id="games"></div>
+  </main>
+
+  <footer class="wrap">© <span id="year"></span> gianglee-cvp</footer>
+
+  <script src="games.js"></script>
+  <script>
+    (function () {
+      var grid = document.getElementById("games");
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
+
+      (window.GAMES || []).forEach(function (g) {
+        var card = el("article", "card");
+
+        var thumb = el("a", "thumb" + (g.orientation === "landscape" ? " landscape" : ""));
+        thumb.href = g.play; thumb.target = "_blank"; thumb.rel = "noopener";
+        if (g.image) {
+          var img = el("img");
+          img.src = g.image; img.alt = g.title; img.loading = "lazy";
+          thumb.appendChild(img);
+        }
+        thumb.appendChild(el("span", "play-badge", "▶ Play"));
+        card.appendChild(thumb);
+
+        var body = el("div", "body");
+        body.appendChild(el("h3", null, g.title));
+        if (g.description) body.appendChild(el("p", null, g.description));
+        if (g.tags && g.tags.length) {
+          var tags = el("div", "tags");
+          g.tags.forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
+          body.appendChild(tags);
+        }
+        var actions = el("div", "actions");
+        var play = el("a", "btn primary", "▶ Play now");
+        play.href = g.play; play.target = "_blank"; play.rel = "noopener";
+        actions.appendChild(play);
+        if (g.source) {
+          var src = el("a", "btn ghost", "Code");
+          src.href = g.source; src.target = "_blank"; src.rel = "noopener";
+          actions.appendChild(src);
+        }
+        body.appendChild(actions);
+        card.appendChild(body);
+
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>
